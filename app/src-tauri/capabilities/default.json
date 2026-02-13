@@ -1,0 +1,23 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Default capabilities for ClawDeck Elite",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "shell:allow-open",
+    "dialog:allow-open",
+    "dialog:allow-save",
+    "fs:allow-read",
+    "fs:allow-write",
+    "fs:allow-create",
+    "fs:allow-read-dir",
+    "fs:allow-copy",
+    "fs:allow-remove",
+    "fs:allow-rename",
+    "fs:allow-exists",
+    "notification:default",
+    "websocket:default",
+    "http:default"
+  ]
+}

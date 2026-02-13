@@ -1,0 +1,99 @@
+{
+  "$schema": "https://schema.tauri.app/config/2.0.0-rc",
+  "productName": "ClawDeck Elite",
+  "version": "2.0.0",
+  "identifier": "com.clawdeck.elite",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build",
+    "devUrl": "http://localhost:5173",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "ClawDeck Elite - The Autonomous Four",
+        "width": 1600,
+        "height": 1000,
+        "minWidth": 1200,
+        "minHeight": 800,
+        "center": true,
+        "resizable": true,
+        "maximized": false,
+        "decorations": true,
+        "transparent": false,
+        "shadow": true,
+        "theme": "Dark"
+      }
+    ],
+    "security": {
+      "csp": null,
+      "capabilities": [
+        {
+          "identifier": "default",
+          "windows": ["main"],
+          "permissions": [
+            "core:default",
+            "shell:allow-open",
+            "dialog:allow-open",
+            "dialog:allow-save",
+            "fs:allow-read",
+            "fs:allow-write",
+            "fs:allow-create",
+            "notification:default",
+            "websocket:default",
+            "http:default"
+          ]
+        }
+      ]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["msi", "exe"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper"
+      },
+      "certificateThumbprint": null,
+      "digestAlgorithm": "sha256",
+      "timestampUrl": "",
+      "tsp": false,
+      "wix": {
+        "language": ["en-US"],
+        "upgradeCode": "{12345678-1234-1234-1234-123456789012}",
+        "bannerPath": null,
+        "dialogImagePath": null,
+        "license": null,
+        "enableElevatedUpdateTask": false,
+        "fragmentPaths": [],
+        "componentGroupRefs": [],
+        "componentRefs": [],
+        "featureGroupRefs": [],
+        "featureRefs": [],
+        "mergeRefs": [],
+        "skipWebviewInstall": false
+      }
+    },
+    "category": "DeveloperTool",
+    "shortDescription": "Multi-Agent OpenClaw Orchestrator",
+    "longDescription": "ClawDeck Elite - The Autonomous Four: A unified command center for managing 4 master autonomous agents with OpenClaw integration",
+    "publisher": "ClawDeck",
+    "copyright": "© 2025 ClawDeck"
+  },
+  "plugins": {
+    "websocket": {},
+    "http": {},
+    "notification": {},
+    "fs": {},
+    "dialog": {},
+    "shell": {}
+  }
+}

@@ -1,0 +1,214 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 15% 8%;
+    --foreground: 210 20% 96%;
+    --card: 220 15% 10%;
+    --card-foreground: 210 20% 96%;
+    --popover: 220 15% 12%;
+    --popover-foreground: 210 20% 96%;
+    --primary: 210 100% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 12% 16%;
+    --secondary-foreground: 210 20% 96%;
+    --muted: 220 12% 16%;
+    --muted-foreground: 220 10% 55%;
+    --accent: 160 80% 45%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 12% 18%;
+    --input: 220 12% 18%;
+    --ring: 210 100% 55%;
+    --radius: 0.5rem;
+    
+    /* ClawDeck Custom Colors */
+    --architect: 280 70% 55%;
+    --coder: 200 90% 50%;
+    --scout: 35 90% 50%;
+    --success: 145 70% 45%;
+    --warning: 45 90% 50%;
+    --error: 0 70% 50%;
+    --info: 210 100% 55%;
+    
+    /* Mica Effect */
+    --mica-base: 220 15% 8%;
+    --mica-overlay: 220 15% 12%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html, body, #root {
+    @apply h-full w-full overflow-hidden;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer utilities {
+  .mica-bg {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--mica-base) / 0.95) 0%,
+      hsl(var(--mica-overlay) / 0.9) 100%
+    );
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  
+  .agent-architect {
+    --agent-color: hsl(var(--architect));
+    --agent-glow: hsl(var(--architect) / 0.3);
+  }
+  
+  .agent-coder {
+    --agent-color: hsl(var(--coder));
+    --agent-glow: hsl(var(--coder) / 0.3);
+  }
+  
+  .agent-scout {
+    --agent-color: hsl(var(--scout));
+    --agent-glow: hsl(var(--scout) / 0.3);
+  }
+  
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted-foreground) / 0.3) transparent;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.3);
+    border-radius: 3px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+  }
+  
+  .text-glow {
+    text-shadow: 0 0 20px var(--agent-glow);
+  }
+  
+  .border-glow {
+    box-shadow: 0 0 0 1px var(--agent-color),
+                0 0 20px var(--agent-glow);
+  }
+  
+  .typing-dot {
+    animation: typing-bounce 1.4s infinite ease-in-out both;
+  }
+  
+  .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+  .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+  
+  @keyframes typing-bounce {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1); }
+  }
+  
+  .pulse-ring {
+    animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+  }
+  
+  @keyframes pulse-ring {
+    0% { transform: scale(0.8); opacity: 1; }
+    100% { transform: scale(2); opacity: 0; }
+  }
+  
+  .heartbeat-line {
+    animation: heartbeat 1.5s ease-in-out infinite;
+  }
+  
+  @keyframes heartbeat {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+  
+  .slide-in {
+    animation: slide-in 0.3s ease-out;
+  }
+  
+  @keyframes slide-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .fade-in {
+    animation: fade-in 0.2s ease-out;
+  }
+  
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  .glass-panel {
+    background: hsl(var(--card) / 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--border));
+  }
+  
+  .code-block {
+    font-family: 'Cascadia Code', 'Fira Code', 'JetBrains Mono', monospace;
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+  
+  .markdown-content h1 { @apply text-xl font-bold mb-3; }
+  .markdown-content h2 { @apply text-lg font-semibold mb-2; }
+  .markdown-content h3 { @apply text-base font-medium mb-2; }
+  .markdown-content p { @apply mb-3 leading-relaxed; }
+  .markdown-content ul { @apply list-disc list-inside mb-3 space-y-1; }
+  .markdown-content ol { @apply list-decimal list-inside mb-3 space-y-1; }
+  .markdown-content code { 
+    @apply px-1.5 py-0.5 rounded text-sm;
+    background: hsl(var(--muted));
+    font-family: 'Cascadia Code', 'Fira Code', monospace;
+  }
+  .markdown-content pre { 
+    @apply p-3 rounded-lg mb-3 overflow-x-auto;
+    background: hsl(var(--muted));
+  }
+  .markdown-content pre code { 
+    @apply p-0 bg-transparent;
+  }
+  .markdown-content blockquote { 
+    @apply border-l-2 pl-3 italic mb-3;
+    border-color: hsl(var(--primary));
+  }
+  .markdown-content a { 
+    @apply underline underline-offset-2;
+    color: hsl(var(--primary));
+  }
+  .markdown-content table { 
+    @apply w-full mb-3 border-collapse;
+  }
+  .markdown-content th, .markdown-content td { 
+    @apply px-3 py-2 text-left border;
+    border-color: hsl(var(--border));
+  }
+  .markdown-content th { 
+    @apply font-medium;
+    background: hsl(var(--muted));
+  }
+}
